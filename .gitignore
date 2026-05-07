@@ -1,0 +1,18 @@
+.env
+.air.toml
+tmp/
+*.exe
+*.exe~
+
+# IDE 配置
+.vscode/
+.idea/
+
+# 临时文件
+cookies.txt
+*.log
+*.tmp
+
+# 操作系统
+.DS_Store
+Thumbs.db

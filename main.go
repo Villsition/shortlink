@@ -6,6 +6,7 @@ import (
 	"project_3/controllers/login"
 	"project_3/controllers/register"
 	"project_3/controllers/shortlinks"
+	"project_3/middleware"
 	"project_3/models"
 	"project_3/routes"
 	"project_3/snowflake"
@@ -18,15 +19,19 @@ import (
 func main() {
 	models.Init()
 	secret := os.Getenv("SESSION_SECRET")
+	go shortlinks.SyncViewCountToMySQL()
 	r := gin.Default()
 	store := cookie.NewStore([]byte(secret))
 	r.Use(sessions.Sessions("shortlink_session", store))
+	r.Use(middleware.CORS())
 	r.POST("/login", login.Login)
 	r.POST("/register", register.Register)
 	r.GET("/:code", shortlinks.Redirect)
 
 	routes.ShortLinksRoutesInit(r)
 	routes.UserRoutesInit(r)
+	routes.ProductsRoutesInit(r)
+	routes.SeckillRoutesInit(r)
 
 	r.GET("/", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{

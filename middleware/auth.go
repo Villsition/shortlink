@@ -21,7 +21,17 @@ func AuthRequired() gin.HandlerFunc {
 			return
 		}
 
-		c.Set("user_id", user_id)
+		userID, ok := user_id.(int64)
+		if !ok {
+			c.JSON(http.StatusInternalServerError, gin.H{
+				"code":    500,
+				"message": "用户ID格式错误",
+			})
+			c.Abort()
+			return
+		}
+
+		c.Set("user_id", userID)
 		c.Next()
 	}
 }
